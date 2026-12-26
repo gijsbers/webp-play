@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="webp-play is a lightweight X11 viewer for animated WebP files, with precise frame stepping and forward and reverse playback.">
+  <title>webp-play — Animated WebP viewer for X11</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">webp-play</a>
+      <nav aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#controls">Controls</a>
+        <a href="#options">Options</a>
+        <a href="https://github.com/gijsbers/webp-play">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="intro">
+      <p class="version">Version 0.3.0</p>
+      <h1>Play animated WebP images on X11.</h1>
+      <p class="lead">Watch an animation at its original speed, slow it down,
+        play it backwards, or examine it one frame at a time.</p>
+      <p>webp-play is a compact, standalone viewer for Linux. It is
+        particularly useful for chess animations created with
+        <a href="https://gijsbers.github.io/pgn-diagram/">pgn-animate</a>,
+        and works with other WebP images as well.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/gijsbers/webp-play/releases">Releases</a>
+        <a class="secondary" href="https://github.com/gijsbers/webp-play">Source code</a>
+      </div>
+      <pre><code>webp-play game.webp</code></pre>
+    </section>
+
+    <section id="install">
+      <h2>Build and install</h2>
+      <p>Requires a C++98 compiler, Xlib and libwebp (including its demux
+        library). No GUI toolkit or video player is required.</p>
+      <h3>openSUSE Leap 15.6</h3>
+      <pre><code>sudo zypper install gcc-c++ make libX11-devel libwebp-devel</code></pre>
+      <h3>Debian and Ubuntu</h3>
+      <pre><code>sudo apt install g++ make libx11-dev libwebp-dev</code></pre>
+      <p>Unpack the source archive, open a terminal in its directory, then run:</p>
+      <pre><code>make
+sudo make install</code></pre>
+      <p>The program and manual are installed under <code>/usr/local</code>
+        by default. You can also run the compiled program directly with
+        <code>./webp-play</code>.</p>
+      <h3>Examples</h3>
+      <pre><code>webp-play game.webp
+webp-play --paused game.webp
+webp-play --speed 0.5 --loop game.webp
+webp-play -p first.webp second.webp
+webp-play -f game.webp</code></pre>
+      <p>Resize the viewer to fit the image. Click or drag its timeline to
+        jump to another point in the animation. The right endpoint is the last frame.</p>
+      <p>With several files, use the file buttons or Ctrl+Page Up / Ctrl+Page Down to switch in the supplied order.</p>
+    </section>
+
+    <section id="controls">
+      <h2>Controls</h2>
+      <h3>Keyboard</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Space</kbd></td><td>Play or pause</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Reverse direction</td></tr>
+            <tr><td><kbd>,</kbd> / <kbd>.</kbd></td><td>Previous / next frame (hold to repeat)</td></tr>
+            <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Hold: play backwards / forwards</td></tr>
+            <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Hold: play backwards / forwards at four times the selected speed</td></tr>
+            <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last frame, then pause</td></tr>
+            <tr><td><kbd>PgUp</kbd> / <kbd>PgDn</kbd></td><td>Skip five seconds backwards / forwards, then pause</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>PgUp</kbd> / <kbd>PgDn</kbd></td><td>Previous / next file</td></tr>
+            <tr><td><kbd>F11</kbd></td><td>Toggle fullscreen</td></tr>
+            <tr><td><kbd>−</kbd> / <kbd>+</kbd></td><td>Slower / faster</td></tr>
+            <tr><td><kbd>0</kbd></td><td>Normal playback speed</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Leave fullscreen, otherwise quit</td></tr>
+            <tr><td><kbd>Q</kbd></td><td>Quit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Arrow keys temporarily override playback. Releasing the key restores
+        the previous direction, speed and playing or paused mode. A tap
+        moves exactly one frame. Holding comma or period repeats the
+        individual steps independently of the animation speed, and leaves
+        playback paused.</p>
+      <h3>Mouse</h3>
+      <ul>
+        <li>Hold the left mouse button to pause temporarily; release it to
+          restore your previous playback mode.</li>
+        <li>Click or drag the timeline to seek.</li>
+        <li>Scroll up or down while paused to step back or forward.</li>
+        <li>Hold the previous or next frame button to repeat stepping.</li>
+      </ul>
+      <p>Repeated single steps and temporary arrow-key playback stop at
+        either end of the animation, without wrapping.</p>
+    </section>
+
+    <section id="options">
+      <h2>Command-line options</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>-c</code>, <code>--cache N</code></td><td>Decoded-frame cache in MiB (1–1024, default 128)</td></tr>
+            <tr><td><code>-f</code>, <code>--fullscreen</code></td><td>Start fullscreen (EWMH window manager)</td></tr>
+            <tr><td><code>-h</code>, <code>-?</code>, <code>--help</code></td><td>Show help</td></tr>
+            <tr><td><code>-i</code>, <code>--info</code></td><td>Show dimensions, frame count, duration and loop count for each file</td></tr>
+            <tr><td><code>-l</code>, <code>--loop</code></td><td>Repeat indefinitely</td></tr>
+            <tr><td><code>-o</code>, <code>--once</code></td><td>Play once</td></tr>
+            <tr><td><code>-p</code>, <code>--paused</code></td><td>Start paused</td></tr>
+            <tr><td><code>-s</code>, <code>--speed N</code></td><td>Starting speed (0.25–8, default 1)</td></tr>
+            <tr><td><code>-v</code>, <code>--version</code></td><td>Show the version</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>By default, the animation's own loop count and frame durations are
+        respected (with a 10 ms minimum frame duration). Still WebP images
+        can also be opened.</p>
+    </section>
+
+    <section id="details">
+      <h2>About the viewer</h2>
+      <p>webp-play uses libwebp to decode the images and a bounded frame
+        cache to make reverse playback and seeks efficient. Very long
+        backward seeks may require decoding earlier frames again.</p>
+      <p>It navigates actual frames, including intermediate images in chess
+        animations. It does not interpret chess moves, edit the original
+        file, or convert the animation into another format.</p>
+      <p>X11 with a TrueColor visual is required. File and canvas limits,
+        installation details, and the test suite are documented in the
+        <a href="https://github.com/gijsbers/webp-play">source repository</a>.
+        Run <code>man webp-play</code> after installation for the manual.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>webp-play 0.3.0</span>
+      <a href="https://gijsbers.github.io/">Other chess tools</a>
+    </div>
+  </footer>
+</body>
+</html>
