@@ -1,0 +1,104 @@
+.TH WEBP-PLAY 1 "December 2026" "webp-play 0.3.0" "User Commands"
+.SH NAME
+webp-play \- play WebP animations with mouse and keyboard controls
+.SH SYNOPSIS
+.B webp-play
+.RI [ OPTIONS ] " FILE [FILE ...]"
+.SH DESCRIPTION
+.B webp-play
+opens an animation in a window. Pause at an interesting moment, move backwards
+or forwards through the images, or use the timeline to jump to another point.
+Resize the window to change the picture size. When given several files,
+use the file buttons or Ctrl+Page Up and Ctrl+Page Down to switch between
+them in order. Each file opens at its first image. Playback speed and
+play/pause mode are retained, and direction is reset to forward.
+.SH MOUSE
+Hold the left mouse button to pause temporarily. Release it to return to the
+previous playback mode. Click the buttons to control playback, or click and
+drag the timeline to seek. The right end represents the last image.
+Hold the previous or next image button to step repeatedly.
+While paused, scroll up to go back one image or down to go forward one image.
+.SH KEYS
+.TP
+.B Space
+Play or pause.
+.TP
+.B R
+Reverse the playback direction.
+.TP
+.B Comma / Period
+Previous or next image, then stay paused. Hold the key to repeat.
+.TP
+.B Left / Right
+Hold to play backwards or forwards.
+Release to return to the previous playback mode.
+.TP
+.B Up / Down
+Hold to play four times faster backwards or forwards.
+Release to return to the previous playback mode.
+.TP
+.B Home / End
+First or last image, then pause.
+.TP
+.B Page Up / Page Down
+Skip five seconds backwards or forwards, then pause.
+.TP
+.B Ctrl+Page Up / Ctrl+Page Down
+Previous or next file.
+.TP
+.B F11
+Toggle fullscreen (requires an EWMH-aware window manager).
+.TP
+.B Minus / Plus
+Play slower or faster.
+.TP
+.B 0
+Return to normal speed.
+.TP
+.B Esc
+Leave fullscreen, otherwise close the viewer.
+.TP
+.B Q
+Close the viewer.
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-cache " N"
+Set the frame cache in MiB (1 to 1024, normally 128).
+A larger cache can make going backwards through an animation faster.
+.TP
+.BR \-f ", " \-\-fullscreen
+Start in fullscreen mode.
+.TP
+.BR \-h ", " \-? ", " \-\-help
+Show help.
+.TP
+.BR \-i ", " \-\-info
+Show information about each file without opening a window.
+.TP
+.BR \-l ", " \-\-loop
+Keep repeating the animation.
+.TP
+.BR \-o ", " \-\-once
+Play only once. Normally the viewer follows the repeat setting in the file.
+.TP
+.BR \-p ", " \-\-paused
+Start paused.
+.TP
+.BR \-s ", " \-\-speed " N"
+Choose the starting speed (0.25 to 8, normally 1).
+.TP
+.BR \-v ", " \-\-version
+Show the program version.
+.SH EXAMPLES
+.nf
+webp-play game.webp
+webp-play --paused game.webp
+webp-play --speed 0.5 --loop game.webp
+webp-play -p first.webp second.webp
+.fi
+.SH SEE ALSO
+.BR pgn-animate (1)
+.br
+https://gijsbers.github.io/webp-play/
+.br
+https://gijsbers.github.io/pgn-diagram/
